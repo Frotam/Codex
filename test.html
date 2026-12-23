@@ -1,68 +1,352 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VRC Recognizer - Test Page</title>
-  <script async crossorigin="anonymous" referrerpolicy="no-referrer" src="http://127.0.0.1:4000/sdk.js" data-site-id="site_1b38ac2a6f244f74862d427253b214f7"></script>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A small interactive page for trying Sidhant's local session recording."
+    />
+    <title>Button Lab · Sidhant</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+        background: #f5f4ef;
+        color: #20221f;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
 
-  <style>
-    body {
-      max-width: 700px;
-      margin: 60px auto;
-      padding: 0 20px;
-      font: 16px system-ui, sans-serif;
-    }
+      * {
+        box-sizing: border-box;
+      }
 
-    button {
-      margin: 6px;
-      padding: 10px 16px;
-      cursor: pointer;
-    }
-  </style>
-</head>
-<body>
-  <h1>VRC Recognizer</h1>
-  <p>Local SDK integration test</p>
+      body {
+        min-height: 100vh;
+        margin: 0;
+        transition:
+          background 180ms ease,
+          color 180ms ease;
+      }
 
-  <button id="add" type="button">Add one</button>
-  <button id="message" type="button">Change message</button>
-  <button id="error" type="button">Trigger test error</button>
+      body.dark {
+        color-scheme: dark;
+        background: #191c1a;
+        color: #f3f1e9;
+      }
 
-  <p>Count: <span id="count">0</span></p>
-  <p id="status" aria-live="polite">Ready</p>
+      main {
+        width: min(920px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 72px 0;
+      }
 
-  <script>
-    let count = 0
+      .eyebrow {
+        color: #52715c;
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
 
-    document.querySelector("#add").addEventListener("click", () => {
-      count += 1
-      document.querySelector("#count").textContent = count
-      document.querySelector("#status").textContent = "Count updated"
-    })
+      h1 {
+        max-width: 700px;
+        margin: 12px 0;
+        font-size: clamp(42px, 8vw, 76px);
+        letter-spacing: -0.065em;
+        line-height: 0.98;
+      }
 
-    document.querySelector("#message").addEventListener("click", () => {
-      document.querySelector("#status").textContent =
-        "Button clicked at " + new Date().toLocaleTimeString()
-    })
+      .intro {
+        max-width: 610px;
+        color: #686b64;
+        font-size: 18px;
+        line-height: 1.65;
+      }
 
-    document.querySelector("#error").addEventListener("click", () => {
-      throw new Error("Intentional VRC Recognizer test error")
-    })
+      body.dark .intro,
+      body.dark .muted {
+        color: #b2b8af;
+      }
 
-    // Local testing only: start recording after the async SDK is ready.
-    function startRecordingForLocalTest() {
-      window.Sidhant.start()
-      document.querySelector("#status").textContent = "Local test recording started"
-    }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px;
+        margin-top: 40px;
+      }
 
-    if (window.Sidhant) {
-      startRecordingForLocalTest()
-    } else {
-      window.addEventListener("sidhant:ready", startRecordingForLocalTest, {
-        once: true
+      .card {
+        padding: 24px;
+        border: 1px solid #deded5;
+        border-radius: 18px;
+        background: #fffefa;
+      }
+
+      body.dark .card {
+        border-color: #3a403b;
+        background: #232824;
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        font-size: 19px;
+        letter-spacing: -0.025em;
+      }
+
+      .muted {
+        min-height: 44px;
+        margin: 0 0 18px;
+        color: #74776f;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      button {
+        min-height: 40px;
+        padding: 9px 14px;
+        border: 1px solid #d5d7cf;
+        border-radius: 10px;
+        background: #fff;
+        color: inherit;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+
+      button:hover {
+        border-color: #52715c;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #92b99a;
+        outline-offset: 2px;
+      }
+
+      button.primary {
+        border-color: #355a41;
+        background: #355a41;
+        color: #fff;
+      }
+
+      button.danger {
+        border-color: #e8c5bd;
+        background: #fff6f3;
+        color: #9c3425;
+      }
+
+      body.dark button {
+        border-color: #515951;
+        background: #2b322d;
+      }
+
+      body.dark button.primary {
+        border-color: #628a6c;
+        background: #52715c;
+        color: white;
+      }
+
+      body.dark button.danger {
+        border-color: #74443d;
+        background: #392825;
+        color: #ffc2b5;
+      }
+
+      output {
+        display: block;
+        min-height: 22px;
+        margin-top: 14px;
+        color: #52715c;
+        font-size: 14px;
+      }
+
+      body.dark output {
+        color: #a6d4ad;
+      }
+
+      .count {
+        display: inline-block;
+        min-width: 42px;
+        font-size: 24px;
+        font-weight: 750;
+        text-align: center;
+      }
+
+      .footnote {
+        margin-top: 24px;
+        color: #74776f;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 560px) {
+        main {
+          padding: 48px 0;
+        }
+      }
+    </style>
+    <!--tracker-->
+  </head>
+  <body>
+    <!--consent-->
+    <main>
+      <div class="eyebrow">Local demo · Button lab</div>
+      <h1>Click around.<br />See what happens.</h1>
+      <p class="intro">
+        A tiny interactive page for trying session recording. The everyday controls work; the red buttons
+        intentionally trigger errors only when clicked.
+      </p>
+
+      <section class="grid" aria-label="Interactive examples">
+        <article class="card">
+          <h2>Counter</h2>
+          <p class="muted">Try both controls; the number updates on the page.</p>
+          <div class="actions">
+            <button id="decrement" type="button" aria-label="Decrease count">−</button>
+            <span class="count" id="count" aria-live="polite">0</span>
+            <button class="primary" id="increment" type="button">Add one</button>
+          </div>
+          <output id="counter-result" aria-live="polite"></output>
+        </article>
+
+        <article class="card">
+          <h2>Page theme</h2>
+          <p class="muted">Switch the page between light and dark themes.</p>
+          <div class="actions">
+            <button class="primary" id="theme" type="button">Switch to dark</button>
+          </div>
+          <output id="theme-result" aria-live="polite"></output>
+        </article>
+
+        <article class="card">
+          <h2>Shuffle a message</h2>
+          <p class="muted">A working button that changes its message each time.</p>
+          <div class="actions">
+            <button class="primary" id="shuffle" type="button">Show a message</button>
+          </div>
+          <output id="message" aria-live="polite">Your message will appear here.</output>
+        </article>
+
+        <article class="card">
+          <h2>Intentional JavaScript error</h2>
+          <p class="muted">Click to throw a demo exception for the Sidhant error view.</p>
+          <div class="actions">
+            <button class="danger" id="js-error" type="button">Trigger JS error</button>
+          </div>
+          <output id="error-result" aria-live="polite"></output>
+        </article>
+
+        <article class="card">
+          <h2>Intentional failed request</h2>
+          <p class="muted">Click to request a local endpoint that responds with HTTP 503.</p>
+          <div class="actions">
+            <button class="danger" id="request-error" type="button">Test failed request</button>
+          </div>
+          <output id="request-result" aria-live="polite"></output>
+        </article>
+
+        <article class="card">
+          <h2>Reset the demo</h2>
+          <p class="muted">Reset the counter, theme, and message without reloading.</p>
+          <div class="actions">
+            <button id="reset" type="button">Reset page</button>
+          </div>
+          <output id="reset-result" aria-live="polite"></output>
+        </article>
+      </section>
+
+      <p class="footnote">
+        Use dummy data only. Errors are created only after you click their buttons. To see them in Sidhant,
+        open this page with a registered sample site ID and allow recording.
+      </p>
+    </main>
+
+    <script>
+      const count = document.querySelector('#count')
+      const messages = [
+        'A good click is a useful click.',
+        'The demo is working as expected.',
+        'One more interaction for the timeline.',
+      ]
+      let total = 0
+      let messageIndex = 0
+
+      function updateCount() {
+        count.textContent = String(total)
+        document.querySelector('#counter-result').textContent =
+          total === 1 ? 'One click so far.' : `${total} clicks so far.`
+      }
+
+      document.querySelector('#increment').addEventListener('click', () => {
+        total += 1
+        updateCount()
       })
-    }
-  </script>
-</body>
+
+      document.querySelector('#decrement').addEventListener('click', () => {
+        total -= 1
+        updateCount()
+      })
+
+      document.querySelector('#theme').addEventListener('click', (event) => {
+        const isDark = document.body.classList.toggle('dark')
+        event.currentTarget.textContent = isDark ? 'Switch to light' : 'Switch to dark'
+        document.querySelector('#theme-result').textContent = isDark
+          ? 'Dark theme is on.'
+          : 'Light theme is on.'
+      })
+
+      document.querySelector('#shuffle').addEventListener('click', () => {
+        document.querySelector('#message').textContent = messages[messageIndex]
+        messageIndex = (messageIndex + 1) % messages.length
+      })
+
+      document.querySelector('#js-error').addEventListener('click', () => {
+        throw new Error('Intentional demo error from Button Lab')
+      })
+
+      document.querySelector('#request-error').addEventListener('click', async () => {
+        const result = document.querySelector('#request-result')
+        result.textContent = 'Sending test request…'
+        try {
+          const response = await fetch('/unavailable')
+          if (!response.ok) {
+            throw new Error(`Test endpoint returned HTTP ${response.status}`)
+          }
+          result.textContent = 'The test endpoint responded.'
+        } catch (error) {
+          result.textContent = 'Test request failed as expected (HTTP 503).'
+          console.error(error)
+        }
+      })
+
+      document.querySelector('#reset').addEventListener('click', () => {
+        total = 0
+        messageIndex = 0
+        document.body.classList.remove('dark')
+        document.querySelector('#theme').textContent = 'Switch to dark'
+        document.querySelector('#theme-result').textContent = ''
+        document.querySelector('#message').textContent = 'Your message will appear here.'
+        document.querySelector('#error-result').textContent = ''
+        document.querySelector('#request-result').textContent = ''
+        document.querySelector('#reset-result').textContent = 'Demo reset.'
+        updateCount()
+      })
+    </script>
+  </body>
 </html>

@@ -1,0 +1,13 @@
+# Heatmaps
+
+Choose a website and time range, then open **Behaviour → Heatmaps**. The click, scroll and movement views use the current site's authorised summary. Choose a page, device and exact viewport and document dimensions. Each map is restricted to that combination so layouts of different sizes do not contribute to the same coordinates. The initial page and layout are the ones with the most eligible observations for this mode. The minimum threshold counts distinct contributing sessions. If your sample is small, widen the date range or lower the threshold.
+
+## Reading a map
+
+- **Clicks** use recorded document coordinates from click events. Repeats count additional clicks within one session on the same fingerprint. The fingerprint groups a test ID, element ID, role, readable label and selector. Controls with different selectors are kept separate. Non-control clicks count elements without a recognised interactive role or tag. This is a heuristic and can include custom controls.
+- **Movement** uses throttled pointer coordinates. A sample means the pointer passed through a region. It cannot establish human attention. The ranked list uses a four-by-four grid, labelled by column A–D and row 1–4. Switch to Grid to inspect the regions.
+- **Scroll depth** uses each session's maximum observed visible depth. Page views, navigation, heartbeat, click, pointer and scroll events can carry measurements. A visitor can see the bottom of a short page without scrolling. Reach is the percentage of distinct observed sessions with a maximum at or beyond a depth. Each band is one percentage point. The sidebar displays ten-point increments and links to matching sessions. The scroll event count includes only actual document scroll events.
+
+Point maps add a smooth radial weight at each recorded location. Intensity is proportional to the square root of the sum divided by the map's peak, for visibility in sparse areas. The radius is measured in original document pixels. Intensity scales the colour mapping relative to the peak. Opacity changes visibility only. Hover to see exact counts in that radius or at that depth. Select a nearby point, region or element to open a contributing replay. No points are generated when the sample is empty.
+
+The background uses a sanitised recorded page from the first matching observation. Select Grid if no snapshot is available or the page has changed. Large pages use a scaled grid. Sticky controls, changing content, virtual lists and page variants can still differ at the same dimensions. Nested scrolling containers are absent from document-level scroll statistics. Missing device or document dimensions, invalid coordinates and out-of-range points are omitted. The dashboard indicates when the summary is truncated.

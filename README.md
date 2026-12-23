@@ -1,24 +1,37 @@
 # VRC Recognizer
 
-This repository currently contains a single-page local test harness for the VRC Recognizer project. The page checks that the local Sidhant SDK loads and can record basic browser activity. It is a test harness, not a speech-recognition implementation.
+This repository contains a local website session recording and replay application, currently named Sidhant in the source. Despite the repository name, the current application does not perform speech recognition.
 
-## Run the test page
+## Run locally
 
-The page expects the SDK to be available at `http://127.0.0.1:4000/sdk.js` and to expose `window.Sidhant.start()` after loading.
+Requires Node.js 24 or newer and npm.
 
-1. Start the local SDK service on port `4000`.
-2. From this directory, serve the page:
+```sh
+npm ci
+npm run local
+```
 
-   ```sh
-   python3 -m http.server 8000
-   ```
+Open `http://127.0.0.1:4000` for the dashboard. The optional sample sites run at `http://localhost:3100` and `http://localhost:3001`. Create a local account, register a sample site, then use its generated link to grant recording consent and try the demo.
 
-3. Open [http://localhost:8000/test.html](http://localhost:8000/test.html).
+The standalone test page is served by either sample site at `/test.html`. It exercises session recording, interactions, and intentional test errors.
 
-The page starts recording when the SDK is ready. Its buttons exercise a counter, update the status message, and deliberately throw a test error.
+## Useful commands
 
-## Project contents
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Build the dashboard and browser SDK |
+| `npm start` | Build and run the main service |
+| `npm run typecheck` | Check TypeScript types |
+| `npm test` | Run unit and integration tests |
+| `npm run e2e` | Run the end-to-end browser exercise |
+| `npm run test:browser` | Run opt-in browser tests |
 
-- `test.html`: the local SDK integration test page.
+## Project layout
 
-The dated directories are archived workspace material and are intentionally excluded from this repository.
+- `apps/api`: local API, database, and WebSocket service.
+- `apps/dashboard`: the React dashboard.
+- `packages`: browser SDK, analytics, replay, and automation modules.
+- `fixtures`: optional local sample websites and the test page.
+- `docs`: SDK, API, privacy, and verification notes.
+
+Data is stored locally under `var/`. Use synthetic data only, keep the service on loopback, and do not expose it to a public network. See [the SDK guide](docs/sdk.md), [API notes](docs/api.md), and [verification status](docs/status.md) for details and limitations.

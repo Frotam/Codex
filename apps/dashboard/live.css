@@ -1,0 +1,134 @@
+.liveGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+}
+.network {
+  position: relative;
+  background:
+    radial-gradient(#273347 1px, transparent 1px) 0 0 /20px 20px,
+    #10141b;
+  border-radius: 0 0 12px 12px;
+  min-height: 435px;
+  overflow: hidden;
+}
+.network > svg {
+  width: 100%;
+  height: 430px;
+  touch-action: none;
+  cursor: grab;
+  display: block;
+}
+.network > svg:active {
+  cursor: grabbing;
+}
+.network:fullscreen > svg {
+  height: 100vh;
+}
+.network text {
+  font: 500 14px var(--font);
+  fill: #e2eafa;
+}
+.gv {
+  cursor: pointer;
+}
+.gv:hover rect,
+.gv:focus rect {
+  stroke: #83baff;
+  stroke-width: 2;
+}
+.graph-tools,
+.graph-legend,
+.graph-cap {
+  position: absolute;
+  z-index: 2;
+}
+.graph-tools {
+  display: flex;
+  gap: 5px;
+  top: 14px;
+  right: 14px;
+}
+.graph-tools button {
+  padding: 6px;
+  min-height: 29px;
+}
+.graph-tools svg {
+  width: 14px;
+  height: 14px;
+}
+.graph-legend {
+  left: 16px;
+  right: 16px;
+  bottom: 10px;
+  font-size: 11px;
+  color: #bbc3d1;
+}
+.graph-legend select {
+  font-size: 11px;
+  padding: 2px 5px;
+  min-height: 26px;
+}
+.graph-cap {
+  top: 16px;
+  left: 16px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.liveFeed {
+  display: flex;
+  flex-direction: column;
+  max-height: 495px;
+}
+.liveFeed .timeline {
+  flex: 1;
+}
+.liveFeed .visitor {
+  display: grid;
+  gap: 10px;
+  padding: 0 18px 15px;
+}
+.visitor p {
+  overflow-wrap: anywhere;
+}
+.pulse {
+  animation: ping 1.2s ease-out 2 both;
+  transform-origin: 20px 0;
+}
+.transfer {
+  stroke-dasharray: 12 150;
+  animation: travel 1.4s ease-out both;
+}
+@keyframes ping {
+  from {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+@keyframes travel {
+  from {
+    stroke-dashoffset: 12;
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: -150;
+    opacity: 0;
+  }
+}
+@media (max-width: 1110px) {
+  .liveGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .liveFeed {
+    max-height: 370px;
+  }
+  .network,
+  .network > svg {
+    height: 365px;
+    min-height: 365px;
+  }
+}

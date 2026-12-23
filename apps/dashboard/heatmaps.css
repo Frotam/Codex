@@ -1,0 +1,335 @@
+.hm-root {
+  container-type: inline-size;
+}
+.hm-heading,
+.hm-foot,
+.hm-controls {
+  flex-wrap: wrap;
+}
+.hm-min input {
+  width: 72px;
+}
+.hm-tabs {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #0e1116;
+}
+.hm-tabs button {
+  background: none;
+  min-height: 31px;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.hm-tabs button:hover {
+  color: #dde9fc;
+}
+.hm-tabs [aria-pressed='true'] {
+  color: #a8caff;
+  background: #1b2c48;
+  border-color: #2d4468;
+}
+.hm-filters {
+  display: grid;
+  grid-template-columns: minmax(140px, 2fr) minmax(136px, 0.8fr) minmax(235px, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+.hm-filters label {
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 0;
+}
+.hm-filters select {
+  background-color: var(--card);
+  font-size: 13px;
+  color: var(--text);
+  text-overflow: ellipsis;
+}
+.hm-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(250px, 26%, 350px);
+  gap: 16px;
+  align-items: start;
+}
+.hm-frame {
+  overflow: hidden;
+}
+.hm-bar {
+  padding: 14px 18px;
+}
+.hm-bar .hm-tabs button {
+  min-height: 27px;
+  font-size: 11px;
+  padding: 5px 8px;
+  gap: 6px;
+}
+.hm-bar .hm-tabs svg {
+  width: 14px;
+  height: 14px;
+}
+.hm-clip {
+  min-width: 0;
+}
+.hm-clip svg {
+  flex-shrink: 0;
+}
+.hm-clip strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.hm-controls {
+  padding: 10px 18px;
+  gap: 12px 20px;
+  background: #101319;
+  border-block: 1px solid var(--line);
+}
+.hm-controls label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  color: var(--muted);
+  font-size: 11px;
+  gap: 7px;
+}
+.hm-controls input {
+  width: 78px;
+  cursor: pointer;
+  margin: 0;
+}
+.hm-controls output {
+  min-width: 32px;
+  color: var(--text);
+}
+.hm-scale {
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: auto;
+}
+.hm-scale i {
+  width: 82px;
+  height: 6px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #415dff, #13c1fb, #45e6a4, #fce641, #ff8c1b, #fd3041);
+}
+.hm-stage {
+  position: relative;
+  max-height: 74vh;
+  overflow: auto;
+  background: #090b0e;
+  padding: 16px;
+  scrollbar-width: thin;
+}
+.hm-sheet {
+  position: relative;
+  margin: auto;
+  width: 100%;
+  isolation: isolate;
+  overflow: hidden;
+  outline: 1px solid #30353e;
+}
+.hm-grid,
+.hm-sheet canvas,
+.hm-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  background: #161b22;
+}
+.hm-grid span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8996ac;
+  box-shadow: inset 0 0 0 0.5px #2b3443;
+  background: radial-gradient(circle, #303947 1px, transparent 1.25px) 0 0 / 18px 18px;
+  font-size: 11px;
+}
+.hm-shot {
+  pointer-events: none;
+  overflow: hidden;
+}
+.hm-shot iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+.hm-sheet canvas {
+  touch-action: pan-y;
+}
+.hm-mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #0d131981;
+  pointer-events: none;
+}
+.hm-mark span {
+  position: absolute;
+  right: 2px;
+  top: -9px;
+  background: #0c101be8;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 10px;
+}
+.hm-tip {
+  position: absolute;
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+  background: #111723f2;
+  border: 1px solid #3a4555;
+  box-shadow: 0 4px 16px #0004;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.hm-foot {
+  color: var(--muted);
+  font-size: 11px;
+  padding: 11px 18px;
+  border-top: 1px solid var(--line);
+}
+.hm-summary,
+.hm-details {
+  padding: 17px 18px;
+}
+.hm-summary dl {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 14px 0;
+}
+.hm-summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  gap: 16px;
+}
+.hm-summary dt {
+  color: var(--muted);
+}
+.hm-summary dd {
+  font-size: 13px;
+  margin: 0;
+  font-weight: 580;
+}
+.hm-summary p {
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+}
+.hm-areas,
+.hm-levels {
+  display: flex;
+  flex-direction: column;
+  margin: 8px -8px;
+}
+.hm-levels button,
+.hm-areas button {
+  width: 100%;
+  padding: 9px 8px;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-size: 12px;
+}
+.hm-levels button:hover:not(:disabled),
+.hm-areas button:hover {
+  background: #ffffff07;
+}
+.hm-areas button > div {
+  min-width: 0;
+  flex: 1;
+}
+.hm-areas button > svg {
+  color: var(--muted);
+}
+.hm-areas button strong {
+  font-weight: 530;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.hm-areas button .muted {
+  font-size: 11px;
+  margin: 3px 0 8px;
+}
+.hm-levels i,
+.hm-areas i {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  background: #2a303b;
+  border-radius: 4px;
+}
+.hm-levels b,
+.hm-areas b {
+  display: block;
+  background: var(--blue);
+  height: 100%;
+  border-radius: 4px;
+}
+.hm-levels button span {
+  width: 38px;
+  color: #a7b3c6;
+}
+.hm-levels button i {
+  flex: 1;
+}
+.hm-levels button strong {
+  width: 46px;
+  text-align: right;
+  font-weight: 530;
+}
+.hm-replay {
+  width: 100%;
+  font-size: 12px;
+  margin-top: 4px;
+}
+@container (width < 780px) {
+  .hm-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hm-aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+@container (width < 580px) {
+  .hm-filters,
+  .hm-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hm-tabs button {
+    padding: 6px;
+    gap: 4px;
+  }
+  .hm-bar {
+    flex-wrap: wrap;
+  }
+  .hm-scale {
+    margin: 0;
+  }
+  .hm-heading .hm-tabs svg {
+    display: none;
+  }
+}

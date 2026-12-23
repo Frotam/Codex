@@ -4,16 +4,18 @@
 !.env.example
 node_modules/
 dist/
-build/
+var/
 coverage/
 playwright-report/
 test-results/
+*.sqlite*
+*.log
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 
-# Keep dated workspace archives out of this repository.
+# Archived workspace folders, separate from the project at the repository root.
 /2026-12-12/
 /2026-12-13/
 /2026-12-14/

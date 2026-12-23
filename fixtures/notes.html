@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Field Notes</title>
+    <style>
+      body {
+        background: #183e32;
+        color: #fcf7df;
+        font: 22px Georgia;
+        margin: 0;
+      }
+      article {
+        margin: 8vh auto;
+        max-width: 700px;
+        padding: 0 6vw;
+      }
+      h1 {
+        font-size: 72px;
+      }
+      details {
+        border-top: 1px solid #648273;
+        padding: 25px 0;
+      }
+      summary,
+      a {
+        cursor: pointer;
+        color: #ffde91;
+      }
+      p {
+        line-height: 1.7;
+      }
+      button {
+        font: 16px Georgia;
+        padding: 12px 20px;
+        background: #ffde91;
+        border: 0;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+    </style>
+    <!--tracker-->
+  </head>
+  <body>
+    <!--consent-->
+    <article>
+      BOTANICAL ARCHIVE / VOL. 01
+      <h1>Field Notes</h1>
+      <details>
+        <summary>Coastal paths</summary>
+        <p>Juniper and sea thrift occupy the upper banks.</p>
+      </details>
+      <details>
+        <summary>Forest walks</summary>
+        <p>Native ferns unfurl on the shaded side of the trail.</p>
+      </details>
+      <button
+        onclick="
+          history.pushState({}, '', '/field-guide')
+          document.querySelector('h1').innerText = 'Field guide'
+        "
+      >
+        Read the guide
+      </button>
+    </article>
+  </body>
+</html>

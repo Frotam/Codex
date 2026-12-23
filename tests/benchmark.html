@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sidhant · Local SDK benchmark</title>
+    <style>
+      body {
+        max-width: 680px;
+        margin: 5vh auto;
+        padding: 20px;
+        font: 16px/1.55 system-ui;
+        color: #e5ebf5;
+        background: #0d1016;
+      }
+      h1 {
+        letter-spacing: -1px;
+      }
+      p {
+        color: #b2bece;
+      }
+      button {
+        font: inherit;
+        background: #5080fe;
+        color: white;
+        padding: 10px 16px;
+        border: 0;
+        border-radius: 8px;
+      }
+      button:disabled {
+        opacity: 0.6;
+      }
+      #target {
+        background: #222d40;
+        pointer-events: none;
+      }
+      pre {
+        background: #151b25;
+        border: 1px solid #303a4e;
+        padding: 16px;
+        border-radius: 12px;
+        white-space: pre-wrap;
+        font: 14px/1.4 monospace;
+      }
+    </style>
+    <script
+      async
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+      src="SDK_URL"
+      data-site-id="SITE_ID"
+    ></script>
+  </head>
+  <body>
+    <header data-recording-block>
+      <h1>Local SDK benchmark</h1>
+      <p>
+        This isolated test dispatches 30 synthetic button clicks before recording, then 30 during recording.
+        Only this test page is captured, in a temporary in-memory database. Keep this tab visible and avoid
+        interacting during the measurement.
+      </p>
+      <button id="run" disabled>Run benchmark and allow test recording</button>
+    </header>
+    <p><button id="target" tabindex="-1">Test counter</button> <span id="counter">0</span></p>
+    <pre data-recording-block id="report" aria-live="polite">Waiting for the SDK…</pre>
+    <script>
+      const run = document.querySelector('#run'),
+        target = document.querySelector('#target'),
+        report = document.querySelector('#report')
+      const ready = () => {
+        run.disabled = false
+        report.textContent = 'Ready for one measurement.'
+      }
+      if (window.Sidhant) ready()
+      else addEventListener('sidhant:ready', ready, { once: true })
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+      let count = 0
+      target.onclick = () => {
+        document.querySelector('#counter').textContent = String(++count)
+      }
+      const longTasks = []
+      const supported = PerformanceObserver.supportedEntryTypes?.includes('longtask')
+      if (supported)
+        new PerformanceObserver((list) => longTasks.push(...list.getEntries())).observe({ type: 'longtask' })
+      async function measure() {
+        count = 0
+        const start = performance.now(),
+          times = []
+        for (let i = 0; i < 30; i++) {
+          const t = performance.now()
+          target.click()
+          times.push(performance.now() - t)
+          await wait(80)
+        }
+        const end = performance.now()
+        times.sort((a, b) => a - b)
+        return {
+          meanMs: +(times.reduce((a, b) => a + b, 0) / times.length).toFixed(3),
+          p95Ms: +times[28].toFixed(3),
+          durationMs: Math.round(end - start),
+          longTasks: supported
+            ? longTasks.filter((t) => t.startTime >= start && t.startTime < end).length
+            : null,
+        }
+      }
+      run.onclick = async () => {
+        run.disabled = true
+        let background = document.hidden
+        addEventListener('visibilitychange', () => {
+          background = true
+        })
+        try {
+          report.textContent = 'Measuring the baseline…'
+          const baseline = await measure()
+          report.textContent = 'Measuring with recording enabled…'
+          const consent = Date.now()
+          window.Sidhant.start()
+          await wait(1200)
+          const recording = await measure()
+          await wait(1250)
+          window.Sidhant.stop()
+          const { snapshot, ...result } = await (await fetch('/result')).json()
+          if (
+            background ||
+            result.sessions !== 1 ||
+            !snapshot ||
+            result.clicks !== 30 ||
+            result.clickToSignalMs == null
+          ) {
+            throw Error(
+              'Incomplete or interrupted test. Restart the benchmark server and run once in a foreground tab.',
+            )
+          }
+          report.textContent = JSON.stringify(
+            {
+              baseline,
+              recording,
+              consentToSnapshotMs: snapshot - consent,
+              observationMs: Date.now() - consent,
+              ...result,
+            },
+            null,
+            2,
+          )
+        } catch (e) {
+          report.textContent = e.message
+        } finally {
+          window.Sidhant.stop()
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+.rp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 16px;
+  align-items: start;
+}
+.rp-stage {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.rp-info,
+.rp-foot {
+  padding: 14px 18px;
+  background: #161a21;
+}
+.rp-info {
+  font-size: 12px;
+  color: var(--muted);
+}
+.rp-info span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+.rp-info svg {
+  width: 17px;
+  height: 17px;
+}
+.rp-holder {
+  height: clamp(320px, 38vw, 620px);
+  flex: auto;
+  min-height: 0;
+}
+.rp-screen,
+.rp-mask,
+.rp-screen iframe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rp-mask {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--muted);
+}
+.rp-track {
+  margin-bottom: 12px;
+  position: relative;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+.rp-track i {
+  position: absolute;
+  top: 0;
+  height: 4px;
+  width: 3px;
+  border-radius: 2px;
+}
+.rp-track input {
+  width: 100%;
+  margin: 0;
+  height: 12px;
+  cursor: pointer;
+}
+.rp-note {
+  font-size: 12px;
+}
+.rp-events select {
+  font-size: 11px;
+  padding: 5px;
+  min-height: 28px;
+}
+.rp-events .timeline {
+  max-height: clamp(385px, 43vw, 670px);
+}
+.rp-stage:fullscreen .rp-holder {
+  height: 0;
+  flex: 1;
+}
+.rp-stage:fullscreen {
+  border: 0;
+  border-radius: 0;
+}
+@media (max-width: 1150px) {
+  .rp-grid {
+    grid-template-columns: minmax(0, 1fr) 256px;
+  }
+  .rp-events header {
+    padding: 12px;
+  }
+}
+@media (max-width: 950px) {
+  .rp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rp-holder {
+    height: 49vw;
+  }
+  .rp-events .timeline {
+    max-height: 350px;
+  }
+}
+.rp-diagnostic {
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  right: 8px;
+  background: #151820;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+}
