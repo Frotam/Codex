@@ -1,0 +1,19 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Keep dated workspace archives out of this repository.
+/2026-12-12/
+/2026-12-13/
+/2026-12-14/

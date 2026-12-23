@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VRC Recognizer - Test Page</title>
+  <script async crossorigin="anonymous" referrerpolicy="no-referrer" src="http://127.0.0.1:4000/sdk.js" data-site-id="site_1b38ac2a6f244f74862d427253b214f7"></script>
+
+  <style>
+    body {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 0 20px;
+      font: 16px system-ui, sans-serif;
+    }
+
+    button {
+      margin: 6px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>VRC Recognizer</h1>
+  <p>Local SDK integration test</p>
+
+  <button id="add" type="button">Add one</button>
+  <button id="message" type="button">Change message</button>
+  <button id="error" type="button">Trigger test error</button>
+
+  <p>Count: <span id="count">0</span></p>
+  <p id="status" aria-live="polite">Ready</p>
+
+  <script>
+    let count = 0
+
+    document.querySelector("#add").addEventListener("click", () => {
+      count += 1
+      document.querySelector("#count").textContent = count
+      document.querySelector("#status").textContent = "Count updated"
+    })
+
+    document.querySelector("#message").addEventListener("click", () => {
+      document.querySelector("#status").textContent =
+        "Button clicked at " + new Date().toLocaleTimeString()
+    })
+
+    document.querySelector("#error").addEventListener("click", () => {
+      throw new Error("Intentional VRC Recognizer test error")
+    })
+
+    // Local testing only: start recording after the async SDK is ready.
+    function startRecordingForLocalTest() {
+      window.Sidhant.start()
+      document.querySelector("#status").textContent = "Local test recording started"
+    }
+
+    if (window.Sidhant) {
+      startRecordingForLocalTest()
+    } else {
+      window.addEventListener("sidhant:ready", startRecordingForLocalTest, {
+        once: true
+      })
+    }
+  </script>
+</body>
+</html>
